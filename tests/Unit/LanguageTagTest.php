@@ -123,6 +123,19 @@ final class LanguageTagTest extends TestCase {
 	}
 
 	/**
+	 * Asserts PHP 8.6's changed trim default does not alter locale parsing.
+	 *
+	 * Form-feed is intentionally preserved by mcLogiora's pre-8.6 whitespace
+	 * mask so the same locale input produces the same BCP 47 result everywhere.
+	 *
+	 * @return void
+	 */
+	public function test_form_feed_does_not_change_locale_parsing_across_php_versions() {
+		$this->assertSame( '', LanguageTag::from_locale( "\fen_US" ) );
+		$this->assertSame( 'en', LanguageTag::from_locale( "en_US\f" ) );
+	}
+
+	/**
 	 * Asserts OpenGraph locales are produced only when a territory exists.
 	 *
 	 * @return void

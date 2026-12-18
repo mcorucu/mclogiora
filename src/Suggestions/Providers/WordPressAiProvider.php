@@ -282,7 +282,7 @@ final class WordPressAiProvider implements TranslationProviderInterface {
 
 		$text = (string) $text;
 
-		if ( '' === trim( $text ) ) {
+		if ( '' === trim( $text, " \n\r\t\v\x00" ) ) {
 			return SuggestionError::invalid_response( $this->get_label() );
 		}
 

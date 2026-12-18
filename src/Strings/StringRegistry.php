@@ -143,7 +143,7 @@ final class StringRegistry {
 	public function register_manual( $text, $text_domain = '', $context = '' ) {
 		$text = (string) $text;
 
-		if ( '' === trim( $text ) ) {
+		if ( '' === trim( $text, " \n\r\t\v\x00" ) ) {
 			return new \WP_Error( 'mclogiora_empty_string', __( 'Enter the source string.', 'mclogiora' ) );
 		}
 

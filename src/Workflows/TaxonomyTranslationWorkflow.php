@@ -90,7 +90,7 @@ final class TaxonomyTranslationWorkflow {
 			return $allowed;
 		}
 
-		$translated_name = trim( (string) $translated_name );
+		$translated_name = trim( (string) $translated_name, " \n\r\t\v\x00" );
 
 		if ( '' === $translated_name ) {
 			return new \WP_Error(

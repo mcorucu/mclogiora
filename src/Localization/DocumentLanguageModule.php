@@ -125,7 +125,7 @@ final class DocumentLanguageModule implements ModuleInterface {
 			return $locale;
 		}
 
-		$configured = trim( (string) $language->locale() );
+		$configured = trim( (string) $language->locale(), " \n\r\t\v\x00" );
 
 		return '' === $configured ? $locale : $configured;
 	}
@@ -165,6 +165,6 @@ final class DocumentLanguageModule implements ModuleInterface {
 			return is_string( $replaced ) ? $replaced : $output;
 		}
 
-		return '' === trim( $output ) ? $attribute : trim( $output ) . ' ' . $attribute;
+		return '' === trim( $output, " \n\r\t\v\x00" ) ? $attribute : trim( $output, " \n\r\t\v\x00" ) . ' ' . $attribute;
 	}
 }

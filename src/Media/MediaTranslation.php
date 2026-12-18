@@ -157,6 +157,6 @@ final class MediaTranslation {
 	 * @return bool
 	 */
 	public function is_empty() {
-		return '' === trim( $this->title . $this->alt_text . $this->caption . $this->description );
+		return '' === trim( $this->title . $this->alt_text . $this->caption . $this->description, " \n\r\t\v\x00" );
 	}
 }

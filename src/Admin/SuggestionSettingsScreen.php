@@ -496,7 +496,7 @@ final class SuggestionSettingsScreen implements ModuleInterface {
 		 * cast and trimmed here, and it is never echoed or interpolated.
 		 */
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Verified in guarded_provider(); stored byte-exact by design.
-		$value = isset( $_POST['credential'] ) ? trim( (string) wp_unslash( $_POST['credential'] ) ) : '';
+		$value = isset( $_POST['credential'] ) ? trim( (string) wp_unslash( $_POST['credential'] ), " \n\r\t\v\x00" ) : '';
 
 		if ( '' === $value ) {
 			/*

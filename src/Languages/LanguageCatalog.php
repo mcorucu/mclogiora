@@ -105,7 +105,7 @@ final class LanguageCatalog {
 	 * @return LanguageDefinition|null
 	 */
 	public static function find( $value ) {
-		$value = strtolower( trim( (string) $value ) );
+		$value = strtolower( trim( (string) $value, " \n\r\t\v\x00" ) );
 
 		foreach ( self::all() as $definition ) {
 			if ( strtolower( $definition->code() ) === $value || strtolower( $definition->locale() ) === $value ) {
@@ -128,7 +128,7 @@ final class LanguageCatalog {
 	 */
 	public static function suggested_for_site() {
 		$locale = function_exists( 'get_locale' ) ? (string) get_locale() : '';
-		$locale = strtolower( trim( $locale ) );
+		$locale = strtolower( trim( $locale, " \n\r\t\v\x00" ) );
 
 		if ( '' === $locale ) {
 			return null;

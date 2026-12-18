@@ -123,7 +123,7 @@ final class TranslationSuggestionService {
 
 		$source_text = (string) $source_text;
 
-		if ( '' === trim( $source_text ) ) {
+		if ( '' === trim( $source_text, " \n\r\t\v\x00" ) ) {
 			return new \WP_Error(
 				SuggestionError::INVALID_REQUEST,
 				__( 'There is nothing to translate.', 'mclogiora' )

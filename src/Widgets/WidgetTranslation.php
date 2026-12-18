@@ -125,7 +125,7 @@ final class WidgetTranslation {
 	 */
 	public function is_empty() {
 		foreach ( $this->fields as $value ) {
-			if ( '' !== trim( $value ) ) {
+			if ( '' !== trim( $value, " \n\r\t\v\x00" ) ) {
 				return false;
 			}
 		}

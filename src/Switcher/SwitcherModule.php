@@ -159,7 +159,6 @@ final class SwitcherModule implements ModuleInterface {
 		);
 
 		// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar -- static analysis directive.
-		/* @phpstan-ignore-next-line argument.type -- register_block_type() accepts a block metadata array. */
 		register_block_type( 'mclogiora/language-switcher', $args );
 	}
 

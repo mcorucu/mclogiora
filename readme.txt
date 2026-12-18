@@ -2,9 +2,9 @@
 Contributors: mcorucu
 Tags: multilingual, translation, localization, language
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -398,3 +398,9 @@ Each translation points at itself. Sending every language back to the default on
 
 = 0.1.0 =
 * Initial foundation infrastructure.
+
+== Upgrade Notice ==
+
+= 1.0.7 =
+
+This maintenance release does not change the database schema. Back up your site before updating as part of normal maintenance.

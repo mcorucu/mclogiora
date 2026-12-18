@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Adds cache reads around a relation repository.
  */
-final class CachedTranslationRelationRepository implements TranslationRelationRepositoryInterface {
+final class CachedTranslationRelationRepository implements TranslationRelationRepositoryInterface, SourceTranslationLookupInterface {
 	const CACHE_KEY_ALL = 'translation_groups_all';
 
 	/**
@@ -119,6 +119,46 @@ final class CachedTranslationRelationRepository implements TranslationRelationRe
 	 */
 	public function find_group_by_source( TranslationItem $source ) {
 		return $this->repository->find_group_by_source( $source );
+	}
+
+	/**
+	 * Finds an object group key using the inner repository's indexed lookup when available.
+	 *
+	 * @param string $object_type Object type.
+	 * @param string $object_id Object ID.
+	 * @return string
+	 */
+	public function find_group_key_for_object( $object_type, $object_id ) {
+		if ( $this->repository instanceof SourceTranslationLookupInterface ) {
+			return $this->repository->find_group_key_for_object( $object_type, $object_id );
+		}
+
+		$group = $this->find_group_for_object( $object_type, $object_id );
+
+		return $group instanceof TranslationGroup ? $group->group_key() : '';
+	}
+
+	/**
+	 * Finds an object group using the inner repository's indexed lookup when available.
+	 *
+	 * @param string $object_type Object type.
+	 * @param string $object_id Object ID.
+	 * @return TranslationGroup|null
+	 */
+	public function find_group_for_object( $object_type, $object_id ) {
+		if ( $this->repository instanceof SourceTranslationLookupInterface ) {
+			return $this->repository->find_group_for_object( $object_type, $object_id );
+		}
+
+		foreach ( $this->all() as $group ) {
+			foreach ( $group->items() as $item ) {
+				if ( $item->object_type() === (string) $object_type && $item->object_id() === (string) $object_id ) {
+					return $group;
+				}
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -385,6 +425,10 @@ final class CachedTranslationRelationRepository implements TranslationRelationRe
 
 		if ( ! $item instanceof TranslationItem ) {
 			return '';
+		}
+
+		if ( $this->repository instanceof SourceTranslationLookupInterface ) {
+			return $this->repository->find_group_key_for_object( $object_type, $object_id );
 		}
 
 		$limit     = 100;

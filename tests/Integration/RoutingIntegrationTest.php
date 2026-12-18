@@ -36,6 +36,13 @@ final class RoutingIntegrationTest extends WP_UnitTestCase {
 	private $container;
 
 	/**
+	 * Keeps the registration-contract container alive so PHP cannot reuse its object ID.
+	 *
+	 * @var \McLogiora\Core\Container|null
+	 */
+	private static $registration_test_container = null;
+
+	/**
 	 * Sets up languages, schema, and pretty permalinks.
 	 *
 	 * @return void
@@ -85,6 +92,37 @@ final class RoutingIntegrationTest extends WP_UnitTestCase {
 		$context = $this->container->get( LanguageContextInterface::class );
 		$context->reset();
 		$context->set_requested_code( '' );
+	}
+
+	/**
+	 * Asserts a second routing module cannot register duplicate handlers for one container.
+	 *
+	 * @return void
+	 */
+	public function test_registering_routing_module_twice_for_same_container_is_idempotent() {
+		$container = new \McLogiora\Core\Container();
+		$container->set( LanguageContextInterface::class, $this->container->get( LanguageContextInterface::class ) );
+		$container->set( \McLogiora\Core\RuntimeReadiness::class, $this->container->get( \McLogiora\Core\RuntimeReadiness::class ) );
+		$container->set( RoutingSettings::class, $this->container->get( RoutingSettings::class ) );
+		$container->set( TranslatedUrlGenerator::class, $this->container->get( TranslatedUrlGenerator::class ) );
+		self::$registration_test_container = $container;
+
+		$first  = new RoutingModule();
+		$second = new RoutingModule();
+
+		try {
+			$first->register( $container );
+			$second->register( $container );
+
+			$this->assertNotFalse( has_filter( 'parse_request', array( $first, 'resolve_request_language' ) ) );
+			$this->assertFalse( has_filter( 'parse_request', array( $second, 'resolve_request_language' ) ) );
+		} finally {
+			remove_filter( 'query_vars', array( $first, 'register_query_var' ), 10 );
+			remove_action( 'init', array( $first, 'register_rewrite_rules' ), 20 );
+			remove_action( 'parse_request', array( $first, 'resolve_request_language' ) );
+			remove_filter( 'redirect_canonical', array( $first, 'preserve_prefixed_front_page_canonical' ), 10 );
+			remove_action( 'admin_init', array( $first, 'maybe_flush_rewrite_rules' ), 99 );
+		}
 	}
 
 	/**

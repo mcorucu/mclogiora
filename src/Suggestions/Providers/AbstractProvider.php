@@ -93,7 +93,7 @@ abstract class AbstractProvider implements TranslationProviderInterface {
 	 * @return bool
 	 */
 	public function set_selected_model( $model ) {
-		$model = trim( (string) $model );
+		$model = trim( (string) $model, " \n\r\t\v\x00" );
 
 		if ( '' === $model ) {
 			return false;

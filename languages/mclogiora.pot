@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: mcLogiora 1.0.4\n"
+"Project-Id-Version: mcLogiora 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mclogiora\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-02T00:42:36+00:00\n"
+"POT-Creation-Date: 2026-12-18T21:11:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mclogiora\n"
@@ -36,12 +36,12 @@ msgid "A multilingual translation and language management plugin for WordPress."
 msgstr ""
 
 #. Author of the plugin
-#: mclogiora.php:10
+#: mclogiora.php:9
 msgid "Mehmet Can Orucu"
 msgstr ""
 
 #. Author URI of the plugin
-#: mclogiora.php:11
+#: mclogiora.php:10
 msgid "https://mcorucu.com"
 msgstr ""
 
@@ -284,7 +284,7 @@ msgstr ""
 #: src/Admin/MediaTranslationFields.php:349
 #: src/Editors/ClassicEditorMetabox.php:284
 #: src/Relations/TranslationManager.php:279
-#: src/Switcher/SwitcherWidget.php:89
+#: src/Switcher/SwitcherWidget.php:97
 #: src/Widgets/CustomHtmlWidgetAdapter.php:51
 #: src/Widgets/TextWidgetAdapter.php:51
 #: assets/js/editor-panel.js:390
@@ -1745,7 +1745,8 @@ msgid "Generate Excerpt suggestion"
 msgstr ""
 
 #: src/Editors/ClassicEditorMetabox.php:343
-#: src/Switcher/SwitcherRenderer.php:66
+#: src/Switcher/SwitcherRenderer.php:79
+#: src/Switcher/SwitcherRenderer.php:122
 #: assets/js/editor-panel.js:596
 msgid "Language"
 msgstr ""
@@ -3381,49 +3382,49 @@ msgid "The translation group could not be created."
 msgstr ""
 
 #: src/Relations/DatabaseTranslationRelationRepository.php:139
-#: src/Relations/DatabaseTranslationRelationRepository.php:342
+#: src/Relations/DatabaseTranslationRelationRepository.php:388
 #: src/Relations/InMemoryTranslationRelationRepository.php:73
 #: src/Relations/InMemoryTranslationRelationRepository.php:230
 msgid "This object is already assigned to an active translation group."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:263
-#: src/Relations/DatabaseTranslationRelationRepository.php:323
+#: src/Relations/DatabaseTranslationRelationRepository.php:309
+#: src/Relations/DatabaseTranslationRelationRepository.php:369
 #: src/Relations/InMemoryTranslationRelationRepository.php:189
 #: src/Relations/InMemoryTranslationRelationRepository.php:202
 #: src/Relations/InMemoryTranslationRelationRepository.php:216
 msgid "The translation group could not be found."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:273
+#: src/Relations/DatabaseTranslationRelationRepository.php:319
 msgid "The translation group status is invalid."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:289
+#: src/Relations/DatabaseTranslationRelationRepository.php:335
 msgid "The translation group could not be updated."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:334
+#: src/Relations/DatabaseTranslationRelationRepository.php:380
 #: src/Relations/InMemoryTranslationRelationRepository.php:220
 msgid "A translation group can only have one original item."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:338
-#: src/Relations/DatabaseTranslationRelationRepository.php:425
-#: src/Relations/DatabaseTranslationRelationRepository.php:936
+#: src/Relations/DatabaseTranslationRelationRepository.php:384
+#: src/Relations/DatabaseTranslationRelationRepository.php:471
+#: src/Relations/DatabaseTranslationRelationRepository.php:982
 #: src/Relations/InMemoryTranslationRelationRepository.php:225
 msgid "This translation group already has an item for that language."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:371
+#: src/Relations/DatabaseTranslationRelationRepository.php:417
 #: src/Relations/InMemoryTranslationRelationRepository.php:254
 msgid "The translation status is invalid."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:377
-#: src/Relations/DatabaseTranslationRelationRepository.php:413
-#: src/Relations/DatabaseTranslationRelationRepository.php:616
-#: src/Relations/DatabaseTranslationRelationRepository.php:820
+#: src/Relations/DatabaseTranslationRelationRepository.php:423
+#: src/Relations/DatabaseTranslationRelationRepository.php:459
+#: src/Relations/DatabaseTranslationRelationRepository.php:662
+#: src/Relations/DatabaseTranslationRelationRepository.php:866
 #: src/Relations/InMemoryTranslationRelationRepository.php:260
 #: src/Relations/InMemoryTranslationRelationRepository.php:300
 #: src/Relations/InMemoryTranslationRelationRepository.php:329
@@ -3431,54 +3432,54 @@ msgstr ""
 msgid "The translation item could not be found."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:381
+#: src/Relations/DatabaseTranslationRelationRepository.php:427
 #: src/Relations/InMemoryTranslationRelationRepository.php:264
 msgid "The original item status cannot be changed from this screen."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:385
+#: src/Relations/DatabaseTranslationRelationRepository.php:431
 #: src/Relations/InMemoryTranslationRelationRepository.php:268
 msgid "Only the source item may use the original status."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:419
+#: src/Relations/DatabaseTranslationRelationRepository.php:465
 msgid "Only active configured languages can receive relation items."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:620
+#: src/Relations/DatabaseTranslationRelationRepository.php:666
 #: src/Relations/InMemoryTranslationRelationRepository.php:446
 msgid "The original item cannot be detached from its translation relationship."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:636
+#: src/Relations/DatabaseTranslationRelationRepository.php:682
 msgid "The translation relation could not be removed."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:799
+#: src/Relations/DatabaseTranslationRelationRepository.php:845
 msgid "The translation item could not be added."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:836
+#: src/Relations/DatabaseTranslationRelationRepository.php:882
 msgid "The translation item could not be updated."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:914
+#: src/Relations/DatabaseTranslationRelationRepository.php:960
 msgid "Object type and object ID are required."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:920
+#: src/Relations/DatabaseTranslationRelationRepository.php:966
 msgid "The item language must exist before a relation item is created."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:924
+#: src/Relations/DatabaseTranslationRelationRepository.php:970
 msgid "Disabled languages cannot receive new relation items."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:932
+#: src/Relations/DatabaseTranslationRelationRepository.php:978
 msgid "Only the original item may use the original status."
 msgstr ""
 
-#: src/Relations/DatabaseTranslationRelationRepository.php:1030
+#: src/Relations/DatabaseTranslationRelationRepository.php:1076
 msgid "The relation tables are not available. Reactivate the plugin to run database migrations."
 msgstr ""
 
@@ -4306,7 +4307,7 @@ msgid "DeepL does not accept the target language for this translation."
 msgstr ""
 
 #: src/Suggestions/Providers/DeepLProvider.php:207
-#: src/Suggestions/Providers/WordPressAiProvider.php:251
+#: src/Suggestions/Providers/WordPressAiProvider.php:265
 msgid "The source text could not be prepared safely for translation."
 msgstr ""
 
@@ -4314,13 +4315,13 @@ msgstr ""
 msgid "WordPress AI Client"
 msgstr ""
 
-#: src/Suggestions/Providers/WordPressAiProvider.php:219
+#: src/Suggestions/Providers/WordPressAiProvider.php:233
 msgid "Connect an AI provider in Settings → Connectors before testing WordPress AI Client."
 msgstr ""
 
-#: src/Suggestions/Providers/WordPressAiProvider.php:301
-#: src/Suggestions/Providers/WordPressAiProvider.php:308
-#: src/Suggestions/Providers/WordPressAiProvider.php:318
+#: src/Suggestions/Providers/WordPressAiProvider.php:315
+#: src/Suggestions/Providers/WordPressAiProvider.php:322
+#: src/Suggestions/Providers/WordPressAiProvider.php:332
 msgid "No compatible WordPress AI provider is available or connected."
 msgstr ""
 
@@ -4431,15 +4432,28 @@ msgstr ""
 msgid "%s cannot translate between these languages."
 msgstr ""
 
-#: src/Switcher/SwitcherRenderer.php:107
+#. translators: %s: current language name.
+#: src/Switcher/SwitcherRenderer.php:83
+#, php-format
+msgid "Language: %s"
+msgstr ""
+
+#: src/Switcher/SwitcherRenderer.php:97
+#: src/Switcher/SwitcherRenderer.php:163
 msgid "(translation not available)"
 msgstr ""
 
-#: src/Switcher/SwitcherRenderer.php:115
+#. translators: %s: target language name.
+#: src/Switcher/SwitcherRenderer.php:103
+#, php-format
+msgid "Switch to %s"
+msgstr ""
+
+#: src/Switcher/SwitcherRenderer.php:171
 msgid "Current language:"
 msgstr ""
 
-#: src/Switcher/SwitcherRenderer.php:143
+#: src/Switcher/SwitcherRenderer.php:199
 msgid "Choose a language"
 msgstr ""
 
@@ -4467,8 +4481,24 @@ msgstr ""
 msgid "Lets visitors change the site language."
 msgstr ""
 
-#: src/Switcher/SwitcherWidget.php:96
+#: src/Switcher/SwitcherWidget.php:104
 msgid "Style"
+msgstr ""
+
+#: src/Switcher/SwitcherWidget.php:114
+msgid "Show language name"
+msgstr ""
+
+#: src/Switcher/SwitcherWidget.php:115
+msgid "Show language code"
+msgstr ""
+
+#: src/Switcher/SwitcherWidget.php:116
+msgid "Show bundled flag when available"
+msgstr ""
+
+#: src/Switcher/SwitcherWidget.php:117
+msgid "Include current language"
 msgstr ""
 
 #: src/Taxonomies/TaxonomyExclusionRules.php:62

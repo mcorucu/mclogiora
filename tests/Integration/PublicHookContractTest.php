@@ -415,20 +415,15 @@ final class PublicHookContractTest extends WP_UnitTestCase {
 	 * ----------------------------------------------------------------- */
 
 	/**
-	 * Asserts no flag is shown by default.
+	 * Asserts the default switcher keeps flags disabled.
 	 *
 	 * @return void
 	 */
-	public function test_switcher_shows_no_flag_without_a_consumer() {
-		$with_flags = $this->switcher_html();
-		$no_flags   = $this->switcher_html( array( 'show_flag' => false ) );
+	public function test_switcher_shows_no_flag_by_default() {
+		$html = $this->switcher_html();
 
-		$this->assertStringContainsString( 'English', $with_flags );
-		$this->assertSame(
-			$no_flags,
-			$with_flags,
-			'With no consumer, asking for flags must produce exactly the markup of asking for none.'
-		);
+		$this->assertStringContainsString( 'English', $html );
+		$this->assertStringNotContainsString( 'mclogiora-switcher__flag', $html );
 	}
 
 	/**
@@ -449,7 +444,7 @@ final class PublicHookContractTest extends WP_UnitTestCase {
 			2
 		);
 
-		$html = $this->switcher_html();
+		$html = $this->switcher_html( array( 'show_flag' => true ) );
 
 		$this->assertContains( 'en', $codes );
 		$this->assertContains( 'tr', $codes );
@@ -475,18 +470,18 @@ final class PublicHookContractTest extends WP_UnitTestCase {
 			2
 		);
 
-		$html = $this->switcher_html();
+		$html = $this->switcher_html( array( 'show_flag' => true ) );
 
 		$this->assertStringNotContainsString( '<script>', $html, 'A filtered flag must never render as markup.' );
 		$this->assertStringContainsString( '&lt;script&gt;', $html );
 	}
 
 	/**
-	 * Asserts an empty return shows no flag.
+	 * Asserts an empty legacy-filter return falls back to a supported bundled asset.
 	 *
 	 * @return void
 	 */
-	public function test_switcher_flag_filter_can_opt_out_per_language() {
+	public function test_switcher_flag_filter_empty_value_uses_bundled_asset_when_available() {
 		$this->on(
 			'mclogiora_switcher_flag',
 			static function ( $flag, $code ) {
@@ -495,10 +490,12 @@ final class PublicHookContractTest extends WP_UnitTestCase {
 			2
 		);
 
-		$html = $this->switcher_html();
+		$html = $this->switcher_html( array( 'show_flag' => true ) );
 
 		$this->assertStringContainsString( 'TRFLAG', $html );
 		$this->assertSame( 1, substr_count( $html, 'FLAG' ) );
+		$this->assertStringContainsString( '/assets/flags/us.svg', $html );
+		$this->assertStringNotContainsString( '/assets/flags/tr.svg', $html );
 	}
 
 	/* --------------------------------------------------------------------
@@ -854,7 +851,6 @@ final class PublicHookContractTest extends WP_UnitTestCase {
 		return $module->render(
 			array_merge(
 				array(
-					'show_flag'    => true,
 					'show_name'    => true,
 					'show_current' => true,
 					'missing'      => 'home',

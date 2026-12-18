@@ -275,7 +275,7 @@ final class HttpTransport implements TransportInterface {
 		}
 
 		foreach ( $candidates as $candidate ) {
-			$candidate = trim( wp_strip_all_tags( $candidate ) );
+			$candidate = trim( wp_strip_all_tags( $candidate ), " \n\r\t\v\x00" );
 
 			if ( '' !== $candidate ) {
 				/*

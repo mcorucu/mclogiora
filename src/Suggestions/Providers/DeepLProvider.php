@@ -346,7 +346,7 @@ final class DeepLProvider extends AbstractProvider {
 
 		$text = $response['translations'][0]['text'];
 
-		if ( '' === trim( $text ) ) {
+		if ( '' === trim( $text, " \n\r\t\v\x00" ) ) {
 			return $this->invalid_response_error();
 		}
 

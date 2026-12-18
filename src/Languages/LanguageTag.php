@@ -54,7 +54,7 @@ final class LanguageTag {
 	 * @return string
 	 */
 	public static function from_locale( $locale ) {
-		$raw = trim( (string) $locale );
+		$raw = trim( (string) $locale, " \n\r\t\v\x00" );
 
 		if ( '' === $raw ) {
 			return '';

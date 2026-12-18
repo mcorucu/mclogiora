@@ -49,7 +49,7 @@ final class PackageParser {
 	 * @return TranslationPackage|\WP_Error
 	 */
 	public function parse( $json ) {
-		if ( ! is_string( $json ) || '' === trim( $json ) ) {
+		if ( ! is_string( $json ) || '' === trim( $json, " \n\r\t\v\x00" ) ) {
 			return $this->error( 'empty', __( 'The package is empty.', 'mclogiora' ) );
 		}
 

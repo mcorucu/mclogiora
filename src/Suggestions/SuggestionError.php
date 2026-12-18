@@ -178,7 +178,7 @@ final class SuggestionError {
 	 * @return \WP_Error
 	 */
 	private static function build( $code, $message, $detail ) {
-		$detail = trim( (string) $detail );
+		$detail = trim( (string) $detail, " \n\r\t\v\x00" );
 
 		if ( '' !== $detail ) {
 			$message .= ' ' . sprintf(

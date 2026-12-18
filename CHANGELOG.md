@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.7 — Unreleased
+
+- Improved source-change tracking for older translation groups with an indexed lookup, avoiding a latest-100-group limit and repeated per-group database reads.
+- Replaced deprecated object hashing in routing bookkeeping with spl_object_id() for PHP 8.6.
+- Pinned whitespace trimming behavior across supported PHP versions so PHP 8.6's form-feed default change does not alter existing normalization.
+- Added a regression test that checks repeated routing registration for one container.
+- Corrected stale public-hook assertions to match the shipped switcher behavior.
+- Updated the tested-up-to metadata to WordPress 7.2 after runtime qualification.
+- No database schema migration or stored-data rewrite.
+
+
 ## 1.0.6 — 2026-09-13
 
 - Preserved language-home links on static front pages when the front page has no translated content relation.

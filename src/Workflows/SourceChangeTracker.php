@@ -11,6 +11,7 @@ use McLogiora\Relations\ContentType;
 use McLogiora\Relations\TranslationGroup;
 use McLogiora\Relations\TranslationItem;
 use McLogiora\Relations\TranslationRelationRepositoryInterface;
+use McLogiora\Relations\SourceTranslationLookupInterface;
 use McLogiora\Relations\TranslationStatus;
 
 defined( 'ABSPATH' ) || exit;
@@ -184,6 +185,10 @@ final class SourceChangeTracker {
 	 * @return TranslationGroup|null
 	 */
 	private function find_group( $object_type, $object_id ) {
+		if ( $this->repository instanceof SourceTranslationLookupInterface ) {
+			return $this->repository->find_group_for_object( $object_type, $object_id );
+		}
+
 		$item = $this->find_any_item( $object_type, $object_id );
 
 		if ( ! $item instanceof TranslationItem ) {

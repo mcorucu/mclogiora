@@ -91,7 +91,7 @@ final class ManualSearch {
 			$value = wp_strip_all_tags( $value );
 		}
 
-		$value = strtolower( trim( $value ) );
+		$value = strtolower( trim( $value, " \n\r\t\v\x00" ) );
 
 		return function_exists( 'remove_accents' ) ? remove_accents( $value ) : $value;
 	}

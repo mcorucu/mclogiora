@@ -154,7 +154,7 @@ final class CredentialStore {
 	 * @return bool Whether anything was stored.
 	 */
 	public function save( $provider_id, $value ) {
-		$value = trim( (string) $value );
+		$value = trim( (string) $value, " \n\r\t\v\x00" );
 
 		if ( '' === $value ) {
 			return false;

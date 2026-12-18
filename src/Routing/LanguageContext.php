@@ -196,7 +196,7 @@ final class LanguageContext implements LanguageContextInterface {
 	 * @return string
 	 */
 	private function normalize( $code ) {
-		$code = strtolower( trim( (string) $code ) );
+		$code = strtolower( trim( (string) $code, " \n\r\t\v\x00" ) );
 
 		/*
 		 * Language codes are short and alphanumeric with optional hyphens.

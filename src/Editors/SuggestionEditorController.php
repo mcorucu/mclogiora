@@ -134,7 +134,7 @@ final class SuggestionEditorController implements ModuleInterface {
 
 		$source = $this->source_text( $request['source_id'], $request['field'] );
 
-		if ( '' === trim( $source ) ) {
+		if ( '' === trim( $source, " \n\r\t\v\x00" ) ) {
 			wp_send_json_error(
 				array( 'message' => __( 'The source field is empty, so there is nothing to translate.', 'mclogiora' ) ),
 				400

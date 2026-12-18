@@ -64,7 +64,7 @@ final class RoutingModule implements ModuleInterface {
 	 * a second instance must not process the already-normalised query and reset
 	 * a valid requested language back to the default.
 	 *
-	 * @var array<string,bool>
+	 * @var array<int,bool>
 	 */
 	private static $registered_containers = array();
 
@@ -80,7 +80,7 @@ final class RoutingModule implements ModuleInterface {
 		$this->settings  = $container->get( RoutingSettings::class );
 		$this->urls      = $container->get( TranslatedUrlGenerator::class );
 
-		$container_id = spl_object_hash( $container );
+		$container_id = spl_object_id( $container );
 
 		if ( isset( self::$registered_containers[ $container_id ] ) ) {
 			return;
@@ -235,7 +235,7 @@ final class RoutingModule implements ModuleInterface {
 		 * other plugins see the same content query they would see without the
 		 * language prefix.
 		 */
-		if ( ! is_object( $wp ) || ! isset( $wp->query_vars ) || ! is_array( $wp->query_vars ) ) {
+		if ( ! is_object( $wp ) || ! property_exists( $wp, 'query_vars' ) || ! is_array( $wp->query_vars ) ) {
 			return;
 		}
 

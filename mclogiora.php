@@ -3,7 +3,7 @@
  * Plugin Name:       mcLogiora
  * Plugin URI:        https://mcorucu.com/
  * Description:       A multilingual translation and language management plugin for WordPress.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Requires at least: 7.0
  * Requires PHP:      7.4
  * Author:            Mehmet Can Orucu
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'MCLOGIORA_VERSION' ) ) {
-	define( 'MCLOGIORA_VERSION', '1.0.6' );
+	define( 'MCLOGIORA_VERSION', '1.0.7' );
 }
 
 if ( ! defined( 'MCLOGIORA_FILE' ) ) {

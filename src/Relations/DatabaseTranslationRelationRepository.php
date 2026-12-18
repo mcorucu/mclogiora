@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads and writes relation records through mcLogiora tables.
  */
-final class DatabaseTranslationRelationRepository implements TranslationRelationRepositoryInterface {
+final class DatabaseTranslationRelationRepository implements TranslationRelationRepositoryInterface, SourceTranslationLookupInterface {
 	const GROUP_STATUS_ACTIVE   = 'active';
 	const GROUP_STATUS_ARCHIVED = 'archived';
 
@@ -247,6 +247,45 @@ final class DatabaseTranslationRelationRepository implements TranslationRelation
 		);
 
 		return $group_uuid ? $this->find_group( $group_uuid ) : null;
+	}
+
+	/**
+	 * Finds the active group key for an object through the indexed content lookup.
+	 *
+	 * @param string $object_type Object type.
+	 * @param string $object_id Object ID.
+	 * @return string
+	 */
+	public function find_group_key_for_object( $object_type, $object_id ) {
+		if ( ! $this->tables_ready() ) {
+			return '';
+		}
+
+		$group_uuid = $this->wpdb->get_var(
+			$this->wpdb->prepare(
+				'SELECT g.group_uuid FROM %i AS g INNER JOIN %i AS i ON i.group_uuid = g.group_uuid WHERE i.content_type = %s AND i.content_id = %s AND g.status = %s ORDER BY g.updated_at DESC, i.is_original DESC, i.language_code ASC LIMIT 1',
+				$this->tables->translation_groups(),
+				$this->tables->translation_items(),
+				$this->normalize_object_type( $object_type ),
+				$this->normalize_object_id( $object_id ),
+				self::GROUP_STATUS_ACTIVE
+			)
+		);
+
+		return $group_uuid ? (string) $group_uuid : '';
+	}
+
+	/**
+	 * Finds the active group for an object through the indexed content lookup.
+	 *
+	 * @param string $object_type Object type.
+	 * @param string $object_id Object ID.
+	 * @return TranslationGroup|null
+	 */
+	public function find_group_for_object( $object_type, $object_id ) {
+		$group_key = $this->find_group_key_for_object( $object_type, $object_id );
+
+		return '' !== $group_key ? $this->find_group( $group_key ) : null;
 	}
 
 	/**

@@ -183,7 +183,7 @@ final class MenuTranslationWorkflow {
 			}
 		}
 
-		$name = trim( (string) $translated_name );
+		$name = trim( (string) $translated_name, " \n\r\t\v\x00" );
 
 		if ( '' === $name ) {
 			$name = $source['name'] . ' (' . strtoupper( $language->code() ) . ')';

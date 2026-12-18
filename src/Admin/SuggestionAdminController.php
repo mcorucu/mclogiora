@@ -152,7 +152,7 @@ final class SuggestionAdminController implements ModuleInterface {
 		$request = $this->validated_request();
 		$source  = $this->source_text( $request );
 
-		if ( '' === trim( $source ) ) {
+		if ( '' === trim( $source, " \n\r\t\v\x00" ) ) {
 			wp_send_json_error(
 				array( 'message' => __( 'The source text is empty, so there is nothing to translate.', 'mclogiora' ) ),
 				400
