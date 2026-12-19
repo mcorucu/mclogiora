@@ -260,6 +260,14 @@ Each translation points at itself. Sending every language back to the default on
 
 == Changelog ==
 
+= 1.0.7 =
+
+* Verified compatibility with WordPress 7.2 and PHP 8.6 within the tested runtime scope; minimum supported versions remain WordPress 7.0 and PHP 7.4.
+* Fixed SourceTracker lookups for translation groups older than the latest 100 with an indexed lookup, avoiding repeated per-group database reads.
+* Preserved historical whitespace trimming behavior across PHP versions, including the PHP 8.6 form-feed change.
+* Replaced deprecated object-hash routing bookkeeping with spl_object_id().
+* No database schema migration or stored-data rewrite.
+
 = 1.0.6 =
 
 * Preserved language-home links on static front pages when the front page has no translated content relation.

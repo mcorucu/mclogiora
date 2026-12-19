@@ -427,6 +427,16 @@ jobs:
           WP_CLI::success( "1.0.1 to 1.0.2 upgrade gate passed." );
           '
 
+  release-metadata:
+    name: Release metadata consistency
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate release metadata
+        run: python3 tools/validate-release-metadata.py
+
   hygiene:
     name: Repository hygiene
     runs-on: ubuntu-latest
