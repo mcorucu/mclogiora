@@ -58,16 +58,20 @@ def main() -> int:
     readme_php = capture(readme, r"^Requires PHP:[ \t]*([^\r\n]+)")
     readme_tested = capture(readme, r"^Tested up to:[ \t]*([^\r\n]+)")
 
+    release_version = capture(
+        readme_md, r"^- Current WordPress.org release:[ \t]*\*\*([0-9]+\.[0-9]+\.[0-9]+)\*\*"
+    )
     candidate_version = capture(
         readme_md, r"^- Local maintenance candidate:[ \t]*\*\*([0-9]+\.[0-9]+\.[0-9]+)\*\*"
     )
+    declared_readme_version = release_version or candidate_version
     requirements = re.search(
-        r"^- Candidate requirements:[ \t]*WordPress ([0-9.]+) or later and PHP ([0-9.]+) or later\.$",
+        r"^- (?:Release|Candidate) requirements:[ \t]*WordPress ([0-9.]+) or later and PHP ([0-9.]+) or later\.$",
         readme_md,
         re.MULTILINE,
     )
     tested_target = capture(
-        readme_md, r"^- Candidate tested-up-to target:[ \t]*WordPress ([0-9.]+)\.$"
+        readme_md, r"^- (?:Release|Candidate) tested-up-to target:[ \t]*WordPress ([0-9.]+)\.$"
     )
 
     catalog_version = capture(pot, r"Project-Id-Version:[ \t]*mcLogiora ([0-9]+\.[0-9]+\.[0-9]+)")
@@ -83,8 +87,8 @@ def main() -> int:
         "Plugin header and MCLOGIORA_VERSION must match.",
     )
     check(
-        bool(header_version) and candidate_version == header_version,
-        "README.md candidate version must match the plugin version.",
+        bool(header_version) and declared_readme_version == header_version,
+        "README.md release or candidate version must match the plugin version.",
     )
     check(
         bool(header_wp) and constant_wp == header_wp and readme_wp == header_wp,

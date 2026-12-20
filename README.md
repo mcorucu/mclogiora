@@ -4,10 +4,10 @@ mcLogiora is an open-source multilingual workflow plugin for WordPress. It provi
 
 ## Release status
 
-- Current WordPress.org release: **1.0.6**.
-- Local maintenance candidate: **1.0.7**, prepared for owner review and not published.
-- Candidate requirements: WordPress 7.0 or later and PHP 7.4 or later.
-- Candidate tested-up-to target: WordPress 7.2.
+- Current WordPress.org release: **1.0.7**.
+- The 1.0.7 package was published from the qualified release source; post-release CI maintenance is tracked separately.
+- Release requirements: WordPress 7.0 or later and PHP 7.4 or later.
+- Release tested-up-to target: WordPress 7.2.
 
 ## Safety boundaries
 
