@@ -71,7 +71,10 @@ ksort( $table_schemas );
 $cleanup_marker = (int) get_option( 'mclogiora_suggestion_legacy_cleanup_102', 0 );
 $expected_current_version = (string) get_option( 'mclogiora_mcl03c_expected_current_version', '' );
 $preservation_passed = false;
-if ( 1 === $cleanup_marker ) {
+if ( '' !== $expected_current_version ) {
+	if ( 1 !== $cleanup_marker ) {
+		$fail( 'The historical 1.0.2 cleanup marker was not written.' );
+	}
 	$legacy_options = array(
 		'mclogiora_suggestion_key_openai',
 		'mclogiora_suggestion_key_anthropic',
@@ -84,13 +87,11 @@ if ( 1 === $cleanup_marker ) {
 			$fail( 'A retired synthetic legacy option was not removed.' );
 		}
 	}
-	if ( '' !== $expected_current_version ) {
-		if ( 'synthetic-preserved-value' !== get_option( 'mclogiora_suggestion_key_deepl', '' ) ) {
-			$fail( 'The synthetic DeepL setting was not preserved.' );
-		}
-		if ( 'synthetic-preservation-sentinel' !== get_option( 'mclogiora_mcl03c_preservation_sentinel', '' ) ) {
-			$fail( 'The synthetic preservation sentinel was not preserved.' );
-		}
+	if ( 'synthetic-preserved-value' !== get_option( 'mclogiora_suggestion_key_deepl', '' ) ) {
+		$fail( 'The synthetic DeepL setting was not preserved.' );
+	}
+	if ( 'synthetic-preservation-sentinel' !== get_option( 'mclogiora_mcl03c_preservation_sentinel', '' ) ) {
+		$fail( 'The synthetic preservation sentinel was not preserved.' );
 	}
 	$preservation_passed = true;
 }

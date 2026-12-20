@@ -203,7 +203,7 @@ run_wp seed-legacy-fixtures option update mclogiora_suggestion_key_openai synthe
 run_wp seed-legacy-fixtures-anthropic option update mclogiora_suggestion_key_anthropic synthetic-anthropic-fixture --quiet
 run_wp seed-legacy-fixtures-gemini option update mclogiora_suggestion_key_gemini synthetic-gemini-fixture --quiet
 run_wp seed-legacy-fixtures-model option update mclogiora_suggestion_model_openai synthetic-model-fixture --quiet
-run_wp seed-legacy-fixtures-provider option update mclogiora_suggestions_provider synthetic-provider-fixture --quiet
+run_wp seed-legacy-fixtures-provider option update mclogiora_suggestions_provider gemini --quiet
 run_wp seed-preserved-settings option update mclogiora_suggestion_key_deepl synthetic-preserved-value --quiet
 run_wp seed-preservation-sentinel option update mclogiora_mcl03c_preservation_sentinel synthetic-preservation-sentinel --quiet
 run_wp seed-current-version option update mclogiora_mcl03c_expected_current_version "$current_version" --quiet
